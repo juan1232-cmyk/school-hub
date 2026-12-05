@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Examen</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f1e19}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f7f4; color: #1f1e19; font-family: Geist, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; overflow: hidden; padding: 16px 20px 0; display: flex; flex-direction: column; gap: 20px">
+
+    <header style="display: flex; justify-content: space-between; align-items: center">
+      <a href="Calendario.dc.html" aria-label="Volver" style="width: 44px; height: 44px; border-radius: 22px; background: #ffffff; border: 1px solid #e6e4dc; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1e19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a>
+      <a href="#" style="height: 44px; padding: 0 16px; border-radius: 22px; background: #ffffff; border: 1px solid #e6e4dc; display: flex; align-items: center; font-size: 15px; font-weight: 500; text-decoration: none">Editar</a>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #b23800; background: #fde9df; padding: 4px 10px; border-radius: 999px">Examen</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15">Examen tema 4: ecuaciones</h1>
+      <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: #4a4840"><span style="width: 10px; height: 10px; border-radius: 5px; background: #6f95d6"></span>Matemáticas</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; color: #4a4840">Faltan</span>
+        <span style="font-size: 40px; font-weight: 500; letter-spacing: -0.03em; color: #c73e00; line-height: 1.1">3 días</span>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 14px; color: #4a4840">Jueves 10 dic</span>
+        <span style="font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1">10:00</span>
+      </div>
+    </div>
+
+    <section aria-label="Sesiones de estudio" style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 17px; font-weight: 600">Sesiones de estudio</h2><span style="font-size: 15px; color: #4a4840">2 de 4 hechas</span></div>
+      <div style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{ sessions }}" as="s" hint-placeholder-count="4">
+          <label style="{{ s.rowStyle }}">
+            <input type="checkbox" checked="{{ s.done }}" style="width: 24px; height: 24px; margin: 0; accent-color: #1f1e19">
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="{{ s.titleStyle }}">{{ s.day }}</span><span style="font-size: 14px; color: #4a4840">{{ s.time }}</span></span>
+          </label>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <button type="button" style="height: 48px; border-radius: 24px; border: 1px solid #d9d6cc; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #1f1e19">Añadir sesión</button>
+        <button type="button" style="height: 48px; border-radius: 24px; border: 1px solid #d9d6cc; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #1f1e19">Replanificar</button>
+      </div>
+    </section>
+
+    <a href="#" style="display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px; background: #ffffff; border: 1px solid #e6e4dc; border-radius: 16px; text-decoration: none; font-size: 16px">Abrir en el aula virtual<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1e19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+  </div>
+
+  <div style="padding: 12px 20px 28px; background: #f7f7f4; border-top: 1px solid #e6e4dc">
+    <button type="button" style="width: 100%; height: 56px; border-radius: 28px; border: 0; background: #1f1e19; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600">Marcar examen como hecho</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var raw = [
+      { day: 'Sábado 5 dic', time: '10:00 - 10:45', done: true },
+      { day: 'Domingo 6 dic', time: '10:00 - 10:45', done: true },
+      { day: 'Martes 8 dic', time: '17:00 - 17:45', done: false },
+      { day: 'Miércoles 9 dic', time: '17:00 - 17:45', done: false }
+    ];
+    var sessions = raw.map(function (s, i) {
+      return {
+        day: s.day,
+        time: s.time,
+        done: s.done,
+        rowStyle: 'display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 0 16px;' + (i < raw.length - 1 ? ' border-bottom: 1px solid #efede6;' : ''),
+        titleStyle: 'font-size: 16px; font-weight: 500;' + (s.done ? ' color: #6b6960; text-decoration: line-through;' : '')
+      };
+    });
+    return { sessions: sessions };
+  }
+}
+</script>
+</body>
+</html>

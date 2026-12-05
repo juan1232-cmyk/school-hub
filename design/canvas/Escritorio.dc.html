@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inicio en escritorio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f1e19}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; background: #f7f7f4; color: #1f1e19; font-family: Geist, system-ui, sans-serif; display: flex; overflow: hidden">
+  <aside style="width: 260px; flex-shrink: 0; background: #ffffff; border-right: 1px solid #e6e4dc; padding: 24px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px; font-size: 17px; font-weight: 600"><span style="width: 28px; height: 28px; border-radius: 8px; background: #1f1e19; display: flex; align-items: flex-end; justify-content: flex-end; padding: 5px; box-sizing: border-box"><span style="width: 8px; height: 8px; border-radius: 2px; background: #f54e00"></span></span>Mi Hub Escolar</div>
+    <button type="button" style="height: 48px; border-radius: 24px; border: 0; background: #1f1e19; color: #ffffff; font: inherit; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Añadir<span style="font-size: 13px; opacity: 0.7; margin-left: 4px">Ctrl K</span></button>
+    <nav aria-label="Navegación principal" style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Main.dc.html" aria-current="page" style="height: 48px; border-radius: 12px; background: #efede6; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-decoration: none; font-size: 16px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Inicio</a>
+      <a href="Calendario.dc.html" style="height: 48px; border-radius: 12px; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-decoration: none; font-size: 16px; color: #3d3b35"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"></rect><path d="M3 9.5h18M8 2.5v4M16 2.5v4"></path></svg>Calendario</a>
+      <a href="Tareas.dc.html" style="height: 48px; border-radius: 12px; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-decoration: none; font-size: 16px; color: #3d3b35"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"></path></svg>Tareas</a>
+      <a href="Notas.dc.html" style="height: 48px; border-radius: 12px; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-decoration: none; font-size: 16px; color: #3d3b35"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg>Notas</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 0 8px; font-size: 14px; color: #4a4840">
+      <span>Sincronizado hace 5 min</span>
+      <a href="#" style="font-size: 15px">Ajustes</a>
+    </div>
+  </aside>
+
+  <main style="flex: 1; padding: 48px 56px; display: flex; flex-direction: column; gap: 32px; overflow: hidden">
+    <header style="display: flex; flex-direction: column; gap: 6px">
+      <p style="margin: 0; font-size: 16px; color: #4a4840">Lunes, 7 de diciembre</p>
+      <h1 style="margin: 0; font-size: 44px; font-weight: 500; letter-spacing: -0.03em">Buenas tardes</h1>
+    </header>
+
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+      <section aria-label="Próximo examen" style="grid-column: span 2; background: #ffffff; border: 1px solid #e6e4dc; border-radius: 22px; padding: 28px; display: flex; gap: 32px; align-items: center">
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 75px; background: #fde9df; flex-shrink: 0">
+          <span style="font-size: 64px; font-weight: 500; letter-spacing: -0.04em; color: #c73e00; line-height: 1">3</span>
+          <span style="font-size: 16px; color: #8f3200">días</span>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 10px">
+          <span style="align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #b23800; background: #fde9df; padding: 4px 10px; border-radius: 999px">Próximo examen</span>
+          <h2 style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Examen tema 4: ecuaciones</h2>
+          <p style="margin: 0; font-size: 17px; color: #4a4840">Matemáticas · jueves 10 de diciembre · 10:00</p>
+          <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px">
+            <div style="flex: 1; height: 8px; border-radius: 4px; background: #efede6; overflow: hidden"><div style="width: 50%; height: 100%; background: #1f1e19"></div></div>
+            <span style="font-size: 15px; font-weight: 500">2 de 4 sesiones</span>
+          </div>
+        </div>
+      </section>
+      <section aria-label="Después" style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 600">Siguientes exámenes</h2>
+        <div style="display: flex; justify-content: space-between; font-size: 16px"><span>Geografía e Historia</span><span style="font-weight: 600; color: #c73e00">7 días</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 16px"><span>Física y Química</span><span style="font-weight: 600">10 días</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 16px"><span>Inglés</span><span style="font-weight: 600">14 días</span></div>
+      </section>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+      <section aria-label="Hoy" style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 19px; font-weight: 600">Hoy</h2>
+        <div style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 18px; overflow: hidden">
+          <label style="display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 20px; border-bottom: 1px solid #efede6"><input type="checkbox" style="width: 22px; height: 22px; margin: 0; accent-color: #1f1e19"><span style="flex: 1; font-size: 17px; font-weight: 500">Sesión de estudio · Matemáticas</span><span style="font-size: 15px; color: #4a4840">17:00</span></label>
+          <label style="display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 0 20px"><input type="checkbox" style="width: 22px; height: 22px; margin: 0; accent-color: #1f1e19"><span style="flex: 1; font-size: 17px; font-weight: 500">Comentario de texto · Lengua</span><span style="font-size: 15px; color: #4a4840">23:59</span></label>
+        </div>
+      </section>
+      <section aria-label="Esta semana" style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 19px; font-weight: 600">Esta semana</h2>
+        <div style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 18px; overflow: hidden">
+          <div style="display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 0 20px; border-bottom: 1px solid #efede6"><span style="width: 56px; font-size: 14px; font-weight: 600; color: #4a4840">MIÉ 9</span><span style="flex: 1; font-size: 17px">Cuestionario Unit 4</span><span style="font-size: 15px; color: #4a4840">Inglés</span></div>
+          <div style="display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 0 20px; border-bottom: 1px solid #efede6"><span style="width: 56px; font-size: 14px; font-weight: 600; color: #b23800">JUE 10</span><span style="flex: 1; font-size: 17px; font-weight: 600">Examen tema 4</span><span style="font-size: 15px; color: #4a4840">Matemáticas</span></div>
+          <div style="display: flex; align-items: center; gap: 16px; min-height: 60px; padding: 0 20px"><span style="width: 56px; font-size: 14px; font-weight: 600; color: #4a4840">VIE 11</span><span style="flex: 1; font-size: 17px">Informe de laboratorio</span><span style="font-size: 15px; color: #4a4840">Física y Química</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

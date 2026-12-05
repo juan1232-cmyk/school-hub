@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Notas y asignaturas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f1e19}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f7f4; color: #1f1e19; font-family: Geist, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; overflow: hidden; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 18px">
+    <header style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -0.02em">Notas</h1>
+      <button type="button" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: #1f1e19; color: #ffffff; font: inherit; font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Añadir nota</button>
+    </header>
+
+    <section aria-label="Media general" style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 15px; color: #4a4840">Media general</span>
+        <span style="font-size: 15px; color: #4a4840">6 asignaturas · 14 notas</span>
+      </div>
+      <span style="font-size: 56px; font-weight: 500; letter-spacing: -0.04em; line-height: 0.9">7,24</span>
+    </section>
+
+    <section aria-label="Asignaturas" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600">Por asignatura</h2>
+      <div style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 16px; overflow: hidden">
+        <sc-for list="{{ subjects }}" as="s" hint-placeholder-count="6">
+          <a href="#" style="{{ s.rowStyle }}">
+            <span style="{{ s.dotStyle }}"></span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; font-weight: 500">{{ s.name }}</span><span style="font-size: 14px; color: #4a4840">{{ s.meta }}</span></span>
+            <span style="{{ s.avgStyle }}">{{ s.avg }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <nav aria-label="Navegación principal" style="height: 84px; background: #ffffff; border-top: 1px solid #e6e4dc; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 8px">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #6b6960; font-size: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Inicio</a>
+    <a href="Calendario.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #6b6960; font-size: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"></rect><path d="M3 9.5h18M8 2.5v4M16 2.5v4"></path></svg>Calendario</a>
+    <a href="Anadir.dc.html" aria-label="Añadir" style="justify-self: center; width: 52px; height: 52px; border-radius: 26px; background: #1f1e19; display: flex; align-items: center; justify-content: center; margin-top: -4px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+    <a href="Tareas.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #6b6960; font-size: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"></path></svg>Tareas</a>
+    <a href="Notas.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #1f1e19; font-size: 12px; font-weight: 600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg>Notas</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var raw = [
+      { name: 'Matemáticas', color: '#6f95d6', meta: '3 notas · examen el jueves', avg: '7,5', v: 7.5 },
+      { name: 'Lengua', color: '#d98b7a', meta: '2 notas', avg: '8,1', v: 8.1 },
+      { name: 'Geografía e Historia', color: '#c9a24a', meta: '3 notas · examen el lunes 14', avg: '6,4', v: 6.4 },
+      { name: 'Física y Química', color: '#a38bd4', meta: '2 notas', avg: '4,6', v: 4.6 },
+      { name: 'Inglés', color: '#7fb08a', meta: '2 notas', avg: '8,9', v: 8.9 },
+      { name: 'Francés', color: '#e39ab4', meta: '2 notas', avg: '7,9', v: 7.9 }
+    ];
+    var subjects = raw.map(function (s, i) {
+      var color = s.v < 5 ? '#b4232a' : s.v < 7 ? '#8a5a00' : '#1d7a52';
+      return {
+        name: s.name,
+        meta: s.meta,
+        avg: s.avg,
+        rowStyle: 'display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 0 16px; text-decoration: none; color: #1f1e19;' + (i < raw.length - 1 ? ' border-bottom: 1px solid #efede6;' : ''),
+        dotStyle: 'width: 12px; height: 12px; border-radius: 6px; flex-shrink: 0; background: ' + s.color + ';',
+        avgStyle: 'font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: ' + color + ';'
+      };
+    });
+    return { subjects: subjects };
+  }
+}
+</script>
+</body>
+</html>

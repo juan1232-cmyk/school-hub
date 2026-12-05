@@ -1,0 +1,59 @@
+{
+  "events": [
+    {
+      "id": 801,
+      "name": "Tarea: ejercicios tema 4 vence",
+      "modulename": "assign",
+      "instance": 501,
+      "courseid": 101,
+      "eventtype": "due",
+      "timestart": 1796943540,
+      "timeduration": 0
+    },
+    {
+      "id": 802,
+      "name": "Examen de Lengua: tema 5",
+      "description": "<p>Entra el tema 5 y la lectura.</p>",
+      "modulename": null,
+      "courseid": 102,
+      "eventtype": "course",
+      "timestart": 1797321600,
+      "timeduration": 3600
+    },
+    {
+      "id": 803,
+      "name": "Excursión al Museo del Prado",
+      "courseid": 101,
+      "eventtype": "course",
+      "timestart": 1797894000,
+      "timeduration": 0
+    },
+    {
+      "id": 804,
+      "name": "Quedar para el trabajo de grupo",
+      "courseid": 0,
+      "eventtype": "user",
+      "timestart": 1796832000,
+      "timeduration": 5400
+    },
+    {
+      "id": 805,
+      "name": "Vacaciones de Navidad",
+      "courseid": 1,
+      "eventtype": "site",
+      "timestart": 1797980400,
+      "timeduration": 1209600
+    },
+    {
+      "id": 806,
+      "name": "Cuestionario de lectura cierra",
+      "modulename": "quiz",
+      "instance": 702,
+      "courseid": 102,
+      "eventtype": "close",
+      "timestart": 1797807540,
+      "timeduration": 0
+    }
+  ],
+  "warnings": []
+}

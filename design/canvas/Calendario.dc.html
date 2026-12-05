@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Calendario</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f1e19}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f7f4; color: #1f1e19; font-family: Geist, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="flex: 1; overflow: hidden; padding: 24px 20px 0; display: flex; flex-direction: column; gap: 16px">
+
+    <header style="display: flex; justify-content: space-between; align-items: center">
+      <h1 style="margin: 0; font-size: 28px; font-weight: 500; letter-spacing: -0.02em">Diciembre</h1>
+      <div style="display: flex; gap: 8px">
+        <button type="button" aria-label="Mes anterior" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #e6e4dc; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1e19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+        <button type="button" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid #e6e4dc; background: #ffffff; font: inherit; font-size: 15px; font-weight: 500; color: #1f1e19">Hoy</button>
+        <button type="button" aria-label="Mes siguiente" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #e6e4dc; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1e19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
+      </div>
+    </header>
+
+    <div role="radiogroup" aria-label="Mostrar" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #ecebe5; border-radius: 14px; padding: 4px">
+      <button type="button" role="radio" aria-checked="true" style="height: 40px; border: 0; border-radius: 10px; background: #ffffff; font: inherit; font-size: 15px; font-weight: 600; color: #1f1e19; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Todo</button>
+      <button type="button" role="radio" aria-checked="false" style="height: 40px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 15px; color: #4a4840; display: flex; align-items: center; justify-content: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 5px; background: #e04600"></span>Exámenes</button>
+      <button type="button" role="radio" aria-checked="false" style="height: 40px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 15px; color: #4a4840; display: flex; align-items: center; justify-content: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 5px; border: 2px solid #1f1e19"></span>Entregas</button>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #e6e4dc; border-radius: 18px; padding: 10px 8px 6px">
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 13px; font-weight: 600; color: #4a4840; padding-bottom: 6px">
+        <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+        <sc-for list="{{ days }}" as="d" hint-placeholder-count="35">
+          <div style="height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding-top: 4px">
+            <span style="{{ d.numStyle }}">{{ d.n }}</span>
+            <span style="display: flex; gap: 3px; height: 8px">
+              <sc-if value="{{ d.exam }}" hint-placeholder-val="{{ false }}"><span style="width: 8px; height: 8px; border-radius: 4px; background: #e04600"></span></sc-if>
+              <sc-if value="{{ d.task }}" hint-placeholder-val="{{ false }}"><span style="width: 4px; height: 4px; border-radius: 4px; border: 2px solid #1f1e19"></span></sc-if>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <section aria-label="Jueves 10" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 17px; font-weight: 600">Jueves 10 de diciembre</h2>
+      <a href="Examen.dc.html" style="text-decoration: none; color: #1f1e19; background: #ffffff; border: 1px solid #e6e4dc; border-left: 0; border-radius: 16px; display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 0 16px; box-shadow: inset 4px 0 0 #e04600">
+        <span style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: #b23800; text-transform: uppercase">Examen · 10:00</span><span style="font-size: 17px; font-weight: 600">Examen tema 4: ecuaciones</span><span style="font-size: 14px; color: #4a4840">Matemáticas · 2 de 4 sesiones de estudio</span></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b6960" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+    </section>
+  </div>
+
+  <nav aria-label="Navegación principal" style="height: 84px; background: #ffffff; border-top: 1px solid #e6e4dc; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; padding-top: 8px">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #6b6960; font-size: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Inicio</a>
+    <a href="Calendario.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #1f1e19; font-size: 12px; font-weight: 600"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"></rect><path d="M3 9.5h18M8 2.5v4M16 2.5v4"></path></svg>Calendario</a>
+    <a href="Anadir.dc.html" aria-label="Añadir" style="justify-self: center; width: 52px; height: 52px; border-radius: 26px; background: #1f1e19; display: flex; align-items: center; justify-content: center; margin-top: -4px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+    <a href="Tareas.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #6b6960; font-size: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"></path><path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"></path></svg>Tareas</a>
+    <a href="Notas.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #6b6960; font-size: 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5 10-5z"></path><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"></path></svg>Notas</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var exams = { 10: true, 14: true, 17: true, 21: true };
+    var tasks = { 7: true, 9: true, 11: true, 16: true, 18: true };
+    var base = 'width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 15px; ';
+    var days = [];
+    for (var i = 0; i < 35; i++) {
+      var n = i === 0 ? 30 : i;
+      var muted = i === 0;
+      var style = base + (muted ? 'color: #a8a59b;' : 'color: #1f1e19;');
+      if (n === 7 && !muted) style = base + 'color: #1f1e19; font-weight: 600; box-shadow: inset 0 0 0 2px #1f1e19;';
+      if (n === 10 && !muted) style = base + 'background: #1f1e19; color: #ffffff; font-weight: 600;';
+      if (i > 31) { n = i - 31; muted = true; style = base + 'color: #a8a59b;'; }
+      days.push({ n: n, numStyle: style, exam: !muted && !!exams[n], task: !muted && !!tasks[n] });
+    }
+    return { days: days };
+  }
+}
+</script>
+</body>
+</html>

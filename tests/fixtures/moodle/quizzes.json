@@ -1,0 +1,23 @@
+{
+  "quizzes": [
+    {
+      "id": 701,
+      "course": 101,
+      "coursemodule": 9101,
+      "name": "Examen tema 3 (online)",
+      "intro": "<p>Una hora. Calculadora permitida.</p>",
+      "timeopen": 1797238800,
+      "timeclose": 1797242400
+    },
+    {
+      "id": 702,
+      "course": 102,
+      "coursemodule": 9102,
+      "name": "Cuestionario de lectura",
+      "intro": "",
+      "timeopen": 1796108400,
+      "timeclose": 1797807540
+    }
+  ],
+  "warnings": []
+}

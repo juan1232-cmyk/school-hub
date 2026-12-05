@@ -1,0 +1,40 @@
+[
+  {
+    "id": 101,
+    "shortname": "MAT4B",
+    "fullname": "Matem&aacute;ticas Acad&eacute;micas 4&ordm; ESO",
+    "displayname": "Matemáticas Académicas 4º ESO",
+    "visible": 1,
+    "hidden": false,
+    "startdate": 1788220800,
+    "enddate": 1814313600
+  },
+  {
+    "id": 102,
+    "shortname": "LCL4B-2026-27-GRUPO-B",
+    "fullname": "Lengua Castellana y Literatura 4º ESO",
+    "displayname": "Lengua Castellana y Literatura 4º ESO",
+    "visible": 1,
+    "hidden": false,
+    "startdate": 1788220800,
+    "enddate": 0
+  },
+  {
+    "id": 103,
+    "shortname": "TUT3",
+    "fullname": "Tutoría 3º ESO (curso pasado)",
+    "visible": 1,
+    "hidden": false,
+    "startdate": 1756684800,
+    "enddate": 1782777600
+  },
+  {
+    "id": 104,
+    "shortname": "CLUB",
+    "fullname": "Club de lectura",
+    "visible": 1,
+    "hidden": true,
+    "startdate": 1788220800,
+    "enddate": 0
+  }
+]

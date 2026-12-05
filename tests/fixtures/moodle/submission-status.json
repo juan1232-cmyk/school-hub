@@ -1,0 +1,6 @@
+{
+  "501": { "lastattempt": { "submission": { "status": "new" }, "submissionsenabled": true }, "warnings": [] },
+  "502": { "lastattempt": { "submission": { "status": "submitted" }, "submissionsenabled": true }, "warnings": [] },
+  "503": { "lastattempt": { "submission": { "status": "submitted" }, "submissionsenabled": true }, "warnings": [] },
+  "504": { "lastattempt": { "submission": { "status": "draft" }, "submissionsenabled": true }, "warnings": [] }
+}

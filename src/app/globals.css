@@ -1,26 +1,391 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens taken from cursor.com (live CSS, Dec 2026):
+ *   light  bg #f7f7f4  fg #26251e  cards #f2f1ed / #f0efeb / #ebeae5 / #e6e5e0
+ *   dark   bg #14120b  fg #edecec  cards #1b1913 / #1d1b15 / #201e18 / #26241e
+ *   accent #f54e00 (used sparingly), borders = foreground at low alpha.
+ * Secondary text uses 66% ink (Cursor uses 60%) so small text meets WCAG AA contrast.
+ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-success: var(--success);
+  --color-faint: var(--faint);
+  --color-hairline: var(--hairline);
+  --color-surface: var(--surface);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
+  --tracking-display: -0.025em;
+  --tracking-title: -0.0125em;
+  --tracking-label: 0.08em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.5rem;
+
+  --background: #f7f7f4;
+  --foreground: #26251e;
+  --card: #f2f1ed;
+  --card-foreground: #26251e;
+  --surface: #fbfbf9;
+  --popover: #fbfbf9;
+  --popover-foreground: #26251e;
+  --primary: #26251e;
+  --primary-foreground: #f7f7f4;
+  --secondary: #ebeae5;
+  --secondary-foreground: #26251e;
+  --muted: #f0efeb;
+  --muted-foreground: color-mix(in oklab, #26251e 66%, transparent);
+  --faint: color-mix(in oklab, #26251e 42%, transparent);
+  --accent: #ebeae5;
+  --accent-foreground: #26251e;
+  --destructive: #cf2d56;
+  --border: color-mix(in oklab, #26251e 10%, transparent);
+  --hairline: color-mix(in oklab, #26251e 6%, transparent);
+  --input: color-mix(in oklab, #26251e 16%, transparent);
+  --ring: color-mix(in oklab, #26251e 35%, transparent);
+  --brand: #f54e00;
+  --brand-foreground: #ffffff;
+  --success: #1f8a65;
+
+  --sidebar: #f7f7f4;
+  --sidebar-foreground: #26251e;
+  --sidebar-primary: #26251e;
+  --sidebar-primary-foreground: #f7f7f4;
+  --sidebar-accent: #ebeae5;
+  --sidebar-accent-foreground: #26251e;
+  --sidebar-border: color-mix(in oklab, #26251e 10%, transparent);
+  --sidebar-ring: color-mix(in oklab, #26251e 35%, transparent);
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #14120b;
+  --foreground: #edecec;
+  --card: #1b1913;
+  --card-foreground: #edecec;
+  --surface: #1d1b15;
+  --popover: #201e18;
+  --popover-foreground: #edecec;
+  --primary: #edecec;
+  --primary-foreground: #14120b;
+  --secondary: #26241e;
+  --secondary-foreground: #edecec;
+  --muted: #1d1b15;
+  --muted-foreground: color-mix(in oklab, #edecec 62%, transparent);
+  --faint: color-mix(in oklab, #edecec 40%, transparent);
+  --accent: #26241e;
+  --accent-foreground: #edecec;
+  --destructive: #e8607f;
+  --border: color-mix(in oklab, #edecec 10%, transparent);
+  --hairline: color-mix(in oklab, #edecec 6%, transparent);
+  --input: color-mix(in oklab, #edecec 16%, transparent);
+  --ring: color-mix(in oklab, #edecec 35%, transparent);
+  --brand: #f54e00;
+  --brand-foreground: #ffffff;
+  --success: #4cc59a;
+
+  --sidebar: #14120b;
+  --sidebar-foreground: #edecec;
+  --sidebar-primary: #edecec;
+  --sidebar-primary-foreground: #14120b;
+  --sidebar-accent: #26241e;
+  --sidebar-accent-foreground: #edecec;
+  --sidebar-border: color-mix(in oklab, #edecec 10%, transparent);
+  --sidebar-ring: color-mix(in oklab, #edecec 35%, transparent);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 22%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
+@layer components {
+  /* Editorial display type: regular weight, tight tracking (Cursor's magazine voice). */
+  .type-display {
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.1;
+  }
+  .type-title {
+    font-weight: 400;
+    letter-spacing: var(--tracking-title);
+    line-height: 1.25;
+  }
+  /* Small uppercase section labels, like "EN CURSO" in Cursor's agent sidebar. */
+  .type-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * FullCalendar, restyled with the same tokens.
+ * ------------------------------------------------------------------------- */
+.fc {
+  --fc-border-color: var(--border);
+  --fc-page-bg-color: var(--background);
+  --fc-neutral-bg-color: var(--muted);
+  --fc-neutral-text-color: var(--muted-foreground);
+  --fc-today-bg-color: color-mix(in oklab, var(--brand) 5%, transparent);
+  --fc-now-indicator-color: var(--brand);
+  --fc-list-event-hover-bg-color: var(--accent);
+  --fc-highlight-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+  --fc-small-font-size: 0.75rem;
+  --fc-event-border-color: transparent;
+  --fc-event-bg-color: transparent;
+  --fc-event-text-color: var(--foreground);
+  --fc-non-business-color: transparent;
+  font-size: 0.8125rem;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+.fc .fc-scrollgrid,
+.fc .fc-scrollgrid table {
+  border-color: var(--border);
+}
+.fc .fc-scrollgrid {
+  border-radius: calc(var(--radius) * 1.5);
+  overflow: hidden;
+}
+.fc .fc-col-header-cell {
+  background: var(--background);
+}
+.fc .fc-col-header-cell-cushion {
+  padding: 0.5rem 0.25rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+}
+.fc .fc-daygrid-day-number {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  padding: 0.375rem 0.5rem;
+  text-decoration: none;
+}
+.fc .fc-day-today .fc-daygrid-day-number {
+  color: var(--brand-foreground);
+  background: var(--brand);
+  border-radius: 999px;
+  margin: 0.25rem;
+  padding: 0.125rem 0.45rem;
+}
+.fc .fc-day-other .fc-daygrid-day-top {
+  opacity: 0.45;
+}
+.fc .fc-timegrid-slot-label-cushion,
+.fc .fc-timegrid-axis-cushion {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  color: var(--faint);
+}
+.fc .fc-timegrid-slot {
+  height: 2.5rem;
+}
+.fc .fc-timegrid-slot-minor {
+  border-top-style: dotted;
+  border-top-color: var(--hairline);
+}
+.fc .fc-daygrid-more-link {
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+}
+.fc .fc-popover {
+  background: var(--popover);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.25);
+  overflow: hidden;
+}
+.fc .fc-popover-header {
+  background: var(--muted);
+  font-size: 0.75rem;
+}
+.fc .fc-list {
+  border-radius: calc(var(--radius) * 1.5);
+  overflow: hidden;
+}
+.fc .fc-list-day-cushion {
+  background: var(--muted);
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+.fc .fc-list-day-text,
+.fc .fc-list-day-side-text {
+  text-decoration: none;
+  color: var(--foreground);
+}
+.fc .fc-list-event td {
+  border-color: var(--hairline);
+}
+.fc .fc-list-event-time {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.fc .fc-list-empty {
+  background: var(--background);
+  color: var(--muted-foreground);
+}
+.fc .fc-event {
+  cursor: pointer;
+}
+.fc .fc-daygrid-event,
+.fc .fc-timegrid-event {
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.fc .fc-timegrid-event-harness-inset .fc-timegrid-event {
+  box-shadow: 0 0 0 1px var(--background);
+}
+.fc .fc-daygrid-event-harness {
+  margin-top: 2px;
+}
+.fc .fc-highlight {
+  border-radius: 6px;
+}
+
+/* Event chip: tinted with the subject colour, solid stripe on the left. */
+.hub-event {
+  --tint: var(--subject, #9fbbe0);
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  padding: 2px 6px 2px 8px;
+  background: color-mix(in oklab, var(--tint) 26%, var(--background));
+  border-left: 3px solid var(--tint);
+  color: var(--foreground);
+  line-height: 1.25;
+}
+.dark .hub-event {
+  background: color-mix(in oklab, var(--tint) 20%, var(--background));
+}
+.hub-event[data-type="exam"] {
+  border-left-width: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--tint);
+  font-weight: 600;
+}
+.hub-event[data-type="study_block"] {
+  background: color-mix(in oklab, var(--tint) 12%, var(--background));
+}
+.hub-event[data-proposal="true"] {
+  background: transparent;
+  border: 1.5px dashed var(--tint);
+  border-left-width: 1.5px;
+}
+.hub-event[data-done="true"] {
+  opacity: 0.55;
+}
+.hub-event[data-done="true"] .hub-event-title {
+  text-decoration: line-through;
+}
+.hub-event-time {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.hub-event-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fc-timegrid-event .hub-event-title {
+  white-space: normal;
 }

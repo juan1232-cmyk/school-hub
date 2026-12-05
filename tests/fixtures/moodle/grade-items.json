@@ -1,0 +1,30 @@
+{
+  "101": {
+    "usergrades": [
+      {
+        "courseid": 101,
+        "userid": 4242,
+        "gradeitems": [
+          { "id": 601, "itemname": "Entrega proyecto estadística", "itemtype": "mod", "itemmodule": "assign", "graderaw": 8.5, "grademin": 0, "grademax": 10, "gradedategraded": 1795168800 },
+          { "id": 602, "itemname": "Examen tema 2", "itemtype": "manual", "graderaw": 6, "grademin": 0, "grademax": 10, "gradedategraded": 1795168800 },
+          { "id": 603, "itemname": "Examen tema 3 (online)", "itemtype": "mod", "itemmodule": "quiz", "graderaw": null, "grademin": 0, "grademax": 10 },
+          { "id": 604, "itemname": null, "itemtype": "course", "graderaw": 7.25, "grademin": 0, "grademax": 10 }
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "102": {
+    "usergrades": [
+      {
+        "courseid": 102,
+        "userid": 4242,
+        "gradeitems": [
+          { "id": 611, "itemname": "Comentario de texto", "itemtype": "mod", "itemmodule": "assign", "graderaw": 14, "grademin": 0, "grademax": 20, "gradedategraded": 1795168800 },
+          { "id": 612, "itemname": "Total categoría", "itemtype": "category", "graderaw": 7, "grademin": 0, "grademax": 10 }
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}

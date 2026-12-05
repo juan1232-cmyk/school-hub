@@ -1,0 +1,14 @@
+{
+  "courses": [
+    { "id": 101, "fullname": "Matemáticas Académicas 4º ESO", "contacts": [{ "id": 9, "fullname": "Ana García" }] },
+    {
+      "id": 102,
+      "fullname": "Lengua Castellana y Literatura 4º ESO",
+      "contacts": [
+        { "id": 10, "fullname": "Luis Pérez" },
+        { "id": 11, "fullname": "Marta Ruiz" }
+      ]
+    }
+  ],
+  "warnings": []
+}

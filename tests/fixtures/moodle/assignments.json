@@ -1,0 +1,51 @@
+{
+  "courses": [
+    {
+      "id": 101,
+      "fullname": "Matemáticas Académicas 4º ESO",
+      "assignments": [
+        {
+          "id": 501,
+          "cmid": 9001,
+          "course": 101,
+          "name": "Tarea: ejercicios tema 4",
+          "duedate": 1796943540,
+          "allowsubmissionsfromdate": 0,
+          "cutoffdate": 0,
+          "intro": "<p>Haz los ejercicios <b>1 a 10</b> del libro.</p><p>Sube una foto.</p>"
+        },
+        {
+          "id": 502,
+          "cmid": 9002,
+          "course": 101,
+          "name": "Entrega proyecto estadística",
+          "duedate": 1795906740,
+          "intro": ""
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "fullname": "Lengua Castellana y Literatura 4º ESO",
+      "assignments": [
+        {
+          "id": 503,
+          "cmid": 9003,
+          "course": 102,
+          "name": "Comentario de texto",
+          "duedate": 1797634740,
+          "intro": "Comentario de &laquo;La Regenta&raquo;"
+        },
+        {
+          "id": 504,
+          "cmid": 9004,
+          "course": 102,
+          "name": "Redacción libre",
+          "duedate": 0,
+          "intro": null
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}
