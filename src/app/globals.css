@@ -187,6 +187,20 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+  /* Liquid-chrome text (Expo style). Used sparingly: one key number per screen. */
+  .chrome-text {
+    background: linear-gradient(115deg, #8a93a3 0%, #f4f5f7 22%, #7d8796 40%, #c9d3ea 58%, #ecd3e8 72%, #6f7888 88%, #d9dde3 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: chrome-shift 8s ease-in-out infinite alternate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chrome-text {
+      animation: none;
+    }
+  }
   .scrollbar-thin {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent;
@@ -388,4 +402,13 @@
 }
 .fc-timegrid-event .hub-event-title {
   white-space: normal;
+}
+
+@keyframes chrome-shift {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
 }
