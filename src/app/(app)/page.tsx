@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react"
 import Link from "next/link"
 
-import { CountdownCard } from "@/components/countdown-card"
+import { ExamStack } from "@/components/exam-stack"
 import { ItemList } from "@/components/item-list"
 import { AddExamButton } from "@/components/add-buttons"
 import { Card, EmptyState, Section } from "@/components/page-header"
@@ -23,11 +23,11 @@ export default async function InicioPage() {
     getConnectionStatus(user.supabase),
   ])
 
-  const exams = nextExams(items, now, 3)
-  const blocksByExam = new Map<string, number>()
+  const exams = nextExams(items, now, 5)
+  const blocksByExam: Record<string, number> = {}
   for (const item of items) {
     if (item.parent_item_id && item.type === "study_block") {
-      blocksByExam.set(item.parent_item_id, (blocksByExam.get(item.parent_item_id) ?? 0) + 1)
+      blocksByExam[item.parent_item_id] = (blocksByExam[item.parent_item_id] ?? 0) + 1
     }
   }
 
@@ -46,8 +46,8 @@ export default async function InicioPage() {
   return (
     <div className="grid gap-10">
       <header className="grid gap-2">
-        <p className="font-mono text-xs text-muted-foreground">{formatLongDay(now)}</p>
-        <h1 className="type-display text-[34px] md:text-[44px]">{greeting(now)}</h1>
+        <p className="text-sm text-muted-foreground">{formatLongDay(now)}</p>
+        <h1 className="text-[34px] font-semibold tracking-tight md:text-[44px]">{greeting(now)}</h1>
         <p className="text-sm text-muted-foreground">{es.inicio.summary(examsNext7, tasksNext7)}</p>
       </header>
 
@@ -72,10 +72,8 @@ export default async function InicioPage() {
         }
       >
         {exams.length ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {exams.map((exam) => (
-              <CountdownCard key={exam.id} exam={exam} studyBlocks={blocksByExam.get(exam.id) ?? 0} />
-            ))}
+          <div className="max-w-2xl">
+            <ExamStack exams={exams} blocksByExam={blocksByExam} />
           </div>
         ) : (
           <EmptyState action={<AddExamButton />}>{es.inicio.noExams}</EmptyState>

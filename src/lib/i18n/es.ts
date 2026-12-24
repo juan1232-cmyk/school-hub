@@ -98,6 +98,8 @@ export const es = {
     planStudy: "Planificar estudio",
     studyPlanned: (n: number) => `${n} ${plural(n, "bloque", "bloques")} de estudio`,
     seeCalendar: "Ver calendario",
+    sameTime: "A la vez",
+    laterExams: (n: number) => `+${n} ${plural(n, "examen", "exámenes")} después`,
     seeTasks: "Ver tareas",
     connectCta: "Conecta tu aula virtual para traer tus tareas, exámenes y notas automáticamente.",
     connectButton: "Conectar aula virtual",
