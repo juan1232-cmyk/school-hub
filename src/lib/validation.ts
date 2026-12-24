@@ -88,6 +88,22 @@ export const studyBlocksSchema = z.object({
     .max(12),
 })
 
+/** A finished study timer. Starts are accepted up to a week back, in case it was saved later. */
+export const studySessionSchema = z
+  .object({
+    id: z.uuid(),
+    blockId: z.uuid().nullable(),
+    examId: z.uuid().nullable(),
+    subjectId: z.uuid().nullable(),
+    plannedMinutes: z.number().int().min(1).max(240),
+    startedAt: z.number().int(),
+    minutes: z.number().int().min(1).max(240),
+  })
+  .refine((s) => {
+    const now = Date.now()
+    return s.startedAt > now - 7 * 86_400_000 && s.startedAt + s.minutes * 60_000 <= now + 5 * 60_000
+  })
+
 export const subjectInputSchema = z.object({
   name: z
     .string()
@@ -124,6 +140,8 @@ export const gradeInputSchema = z
     maxScore: decimal(s.notas.errors.maxInvalid).pipe(z.number().gt(0, { error: s.notas.errors.maxInvalid }).max(100000)),
     weight: decimal(s.notas.errors.weightInvalid).pipe(z.number().min(0, { error: s.notas.errors.weightInvalid }).max(10000)),
     date: dateKey.nullable(),
+    /** The exam this grade belongs to; it is ticked off when the grade is saved. */
+    examId: z.uuid().nullable().optional(),
   })
 
 export type GradeInput = z.infer<typeof gradeInputSchema>

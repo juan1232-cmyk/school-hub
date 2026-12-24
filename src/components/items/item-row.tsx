@@ -1,6 +1,7 @@
 "use client"
 
-import { Check } from "lucide-react"
+import { Check, Play } from "lucide-react"
+import Link from "next/link"
 import { useOptimistic, useTransition } from "react"
 import { toast } from "sonner"
 
@@ -103,6 +104,15 @@ export function ItemRow({
           ) : null}
         </span>
       </button>
+      {item.type === "study_block" && !done && days === 0 ? (
+        <Link
+          href={`/estudiar?bloque=${item.id}`}
+          aria-label={`${es.study.title}: ${item.title}`}
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"
+        >
+          <Play className="size-4" />
+        </Link>
+      ) : null}
     </li>
   )
 }

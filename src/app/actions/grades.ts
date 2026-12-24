@@ -37,6 +37,10 @@ export async function createGrade(raw: unknown): Promise<ActionResult<{ id: stri
     console.error("[createGrade]", error?.message)
     return fail(es.common.genericError)
   }
+  if (g.examId) {
+    const { error: examError } = await user.supabase.from("items").update({ status: "hecha" }).eq("id", g.examId).eq("type", "exam")
+    if (examError) console.error("[createGrade] exam", examError.message)
+  }
   refresh()
   return ok({ id: data.id })
 }

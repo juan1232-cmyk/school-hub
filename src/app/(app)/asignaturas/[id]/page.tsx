@@ -5,6 +5,7 @@ import { z } from "zod"
 
 import { AddExamButton } from "@/components/add-buttons"
 import { AddGradeButton } from "@/components/grades/grade-dialog"
+import { GradeRows } from "@/components/grades/grade-rows"
 import { GradesTable, GradeValue } from "@/components/grades/grades-table"
 import { ItemList } from "@/components/item-list"
 import { EmptyState, Section } from "@/components/page-header"
@@ -91,7 +92,12 @@ export default async function AsignaturaPage({ params }: { params: Params }) {
               {average === null ? <span className="text-base text-muted-foreground">{es.asignaturas.noGrades}</span> : <GradeValue value={average} />}
             </span>
           </div>
-          <GradesTable grades={grades} />
+          <div className="hidden sm:block">
+            <GradesTable grades={grades} />
+          </div>
+          <div className="sm:hidden">
+            {grades.length ? <GradeRows grades={grades} /> : <p className="py-2 text-sm text-muted-foreground">{es.notas.emptySubject}</p>}
+          </div>
         </Section>
       </div>
     </div>

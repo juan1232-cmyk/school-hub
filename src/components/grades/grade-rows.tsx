@@ -23,7 +23,7 @@ export function GradeRows({ grades }: { grades: Grade[] }) {
                   {g.graded_at ? formatDayWithYear(g.graded_at) : es.common.noDate} · {es.notas.weight(formatNumber(g.weight))}
                 </span>
               </span>
-              <span className="text-xl font-semibold tabular">{(Math.round(toTen(g) * 10) / 10).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</span>
+              <span className="text-xl font-semibold tabular">{formatNumber(toTen(g))}</span>
             </button>
           </li>
         ))}

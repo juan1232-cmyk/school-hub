@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation"
 import { BrandWordmark } from "@/components/brand-mark"
 import { ItemDrawerProvider } from "@/components/items/item-drawer"
 import { QuickAddProvider, useQuickAdd } from "@/components/quick-add"
+import { SessionBar } from "@/components/study/session-bar"
 import { SyncProvider, SyncStatus } from "@/components/sync"
 import { ThemeSegmented } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
@@ -43,6 +44,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </main>
             <BottomTabs />
             <QuickAddFab />
+            <SessionBar />
           </div>
         </SyncProvider>
       </QuickAddProvider>
