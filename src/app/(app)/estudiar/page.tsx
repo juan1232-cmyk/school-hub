@@ -1,12 +1,14 @@
 import { StudyTimer, type StudyChoice } from "@/components/study/study-timer"
-import { nextExams } from "@/lib/agenda"
+import { nextExams, OVERDUE_WINDOW_DAYS } from "@/lib/agenda"
 import { requireUser } from "@/lib/auth"
-import { getItems, getStudyPrefs, getSubjects } from "@/lib/data"
+import { getItems, getMistakePhotos, getPractice, getStudyPrefs, getSubjects } from "@/lib/data"
 import { addMadridDays, madridDateKey, startOfMadridDay } from "@/lib/dates"
-import { OVERDUE_WINDOW_DAYS } from "@/lib/agenda"
 import { es } from "@/lib/i18n/es"
+import { dueMistakes, suggestMode, type StudyMode } from "@/lib/practice"
 import { blockMinutes, examProgress } from "@/lib/study"
 import type { Item } from "@/lib/types"
+
+type PlainChoice = Omit<StudyChoice, "mode">
 
 export const metadata = { title: es.study.title }
 
@@ -19,17 +21,18 @@ export default async function EstudiarPage({
   const params = await searchParams
   const now = new Date()
   const today = startOfMadridDay(now)
-  const [items, subjects, prefs] = await Promise.all([
+  const [items, subjects, prefs, practice] = await Promise.all([
     getItems(user.supabase, { from: addMadridDays(today, -OVERDUE_WINDOW_DAYS), to: addMadridDays(today, 400) }),
     getSubjects(user.supabase),
     getStudyPrefs(user.supabase),
+    getPractice(user.supabase),
   ])
 
   const exams = nextExams(items, now, 5)
   const pendingBlock = (id: string | null | undefined): Item | undefined =>
     items.find((i) => i.id === id && i.type === "study_block" && i.status === "pendiente")
 
-  const forExam = (exam: Item): StudyChoice => {
+  const forExam = (exam: Item): PlainChoice => {
     const progress = examProgress(items, exam.id, now)
     const block = pendingBlock(progress.nextBlockId)
     return {
@@ -44,7 +47,7 @@ export default async function EstudiarPage({
     }
   }
 
-  const choices: StudyChoice[] = [
+  const choices: PlainChoice[] = [
     ...exams.map(forExam),
     ...subjects.map((s) => ({
       key: s.id,
@@ -89,5 +92,21 @@ export default async function EstudiarPage({
     initial = params.examen
   }
 
-  return <StudyTimer key={initial} choices={choices} initialKey={initial} />
+  if (typeof params.asignatura === "string" && choices.some((c) => c.key === params.asignatura)) initial = params.asignatura
+
+  const due = dueMistakes(practice?.mistakes ?? [], now)
+  const photos = await getMistakePhotos(user.supabase, due.map((m) => m.id))
+  const modeFor = (c: PlainChoice): StudyMode =>
+    practice && c.subjectId
+      ? suggestMode({ dueCount: due.filter((m) => m.subject_id === c.subjectId).length, sessionsDone: c.examId ? c.done : 0 })
+      : "ejercicios"
+
+  return (
+    <StudyTimer
+      choices={choices.map((c) => ({ ...c, mode: modeFor(c) }))}
+      initialKey={initial}
+      practice={practice !== null}
+      due={due.map((m) => ({ ...m, photo: photos[m.id] ?? null }))}
+    />
+  )
 }

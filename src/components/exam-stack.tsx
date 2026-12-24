@@ -23,7 +23,7 @@ import { cn } from "@/lib/utils"
  * the front. The cards peeking behind are the exams that come after.
  * (Layouts B timeline / C grid would replace this component only.)
  */
-export function ExamStack({ exams, progress }: { exams: Item[]; progress: Record<string, ExamProgress> }) {
+export function ExamStack({ exams, progress, mockGrades }: { exams: Item[]; progress: Record<string, ExamProgress>; mockGrades: Record<string, string> }) {
   const now = useNow()
   if (!exams.length) return null
   const daysOf = (e: Item) => (e.start_at ? calendarDaysUntil(e.start_at, now) : 0)
@@ -45,7 +45,7 @@ export function ExamStack({ exams, progress }: { exams: Item[]; progress: Record
         <div className={cn("relative grid gap-3 rounded-[28px] bg-card p-3", front.length > 1 && "grid-cols-2 gap-2 p-2")}>
           {front.length > 1 ? <span className="px-2 pt-1 text-xs text-muted-foreground col-span-2">{es.inicio.sameTime}</span> : null}
           {front.map((e) => (
-            <FrontExam key={e.id} exam={e} days={daysOf(e)} progress={progress[e.id]} compact={front.length > 1} />
+            <FrontExam key={e.id} exam={e} days={daysOf(e)} progress={progress[e.id]} mock={mockGrades[e.id]} compact={front.length > 1} />
           ))}
         </div>
       </div>
@@ -72,7 +72,7 @@ function Countdown({ days, compact }: { days: number; compact: boolean }) {
   )
 }
 
-function FrontExam({ exam, days, progress, compact }: { exam: Item; days: number; progress: ExamProgress; compact: boolean }) {
+function FrontExam({ exam, days, progress, mock, compact }: { exam: Item; days: number; progress: ExamProgress; mock?: string; compact: boolean }) {
   const { subjectById } = useHub()
   const { openItem } = useItemDrawer()
   const subject = exam.subject_id ? subjectById.get(exam.subject_id) : null
@@ -89,6 +89,7 @@ function FrontExam({ exam, days, progress, compact }: { exam: Item; days: number
               {exam.all_day ? "" : `, ${formatTime(exam.start_at)}`}
             </span>
           ) : null}
+          {mock ? <span className="text-sm tabular">{es.practice.lastMock(mock)}</span> : null}
         </span>
       </button>
       <ExamStudy exam={exam} days={days} progress={progress} color={subject?.color} compact={compact} />

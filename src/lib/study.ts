@@ -4,6 +4,7 @@
 
 import { isUpcoming, byStart } from "@/lib/agenda"
 import { addMadridDays, madridDateKey, startOfMadridWeek } from "@/lib/dates"
+import type { StudyMode } from "@/lib/practice"
 import { planStudyBlocks, type ProposedBlock } from "@/lib/planner"
 import type { StudyPrefs } from "@/lib/study-prefs"
 import type { Item } from "@/lib/types"
@@ -120,6 +121,9 @@ export interface StudySession {
   examId: string | null
   subjectId: string | null
   title: string
+  mode: StudyMode
+  /** Number of problems of a mock, 0 otherwise. */
+  problems: number
   plannedMinutes: number
   startedAt: number
   pausedAt: number | null

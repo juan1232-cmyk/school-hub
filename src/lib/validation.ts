@@ -6,6 +6,7 @@ import { isHexColor } from "@/lib/colors"
 import { isDateKey, isTimeKey } from "@/lib/dates"
 import { parseDecimal } from "@/lib/grades"
 import { es } from "@/lib/i18n/es"
+import { MISTAKE_REASONS } from "@/lib/practice"
 import { ITEM_STATUSES, ITEM_TYPES } from "@/lib/types"
 
 const s = es
@@ -88,6 +89,24 @@ export const studyBlocksSchema = z.object({
     .max(12),
 })
 
+export const mistakeSchema = z.object({
+  id: z.uuid(),
+  subjectId: z.uuid(),
+  title: z.string().trim().min(1).max(300),
+  reason: z.enum(MISTAKE_REASONS),
+  photo: z.string().max(400_000).regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/).nullable(),
+})
+
+export const mockSchema = z
+  .object({
+    id: z.uuid(),
+    subjectId: z.uuid(),
+    examId: z.uuid().nullable(),
+    problems: z.number().int().min(1).max(30),
+    correct: z.number().int().min(0),
+  })
+  .refine((m) => m.correct <= m.problems)
+
 /** A finished study timer. Starts are accepted up to a week back, in case it was saved later. */
 export const studySessionSchema = z
   .object({
@@ -98,6 +117,8 @@ export const studySessionSchema = z
     plannedMinutes: z.number().int().min(1).max(240),
     startedAt: z.number().int(),
     minutes: z.number().int().min(1).max(240),
+    /** The work itself was finished (mock corrected, every mistake redone), however long it took. */
+    completed: z.boolean(),
   })
   .refine((s) => {
     const now = Date.now()

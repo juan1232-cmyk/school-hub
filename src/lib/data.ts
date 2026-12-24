@@ -1,6 +1,7 @@
 import "server-only"
 
 import type { ServerSupabase } from "@/lib/auth"
+import type { Mistake, MockExam } from "@/lib/practice"
 import { resolveStudyPrefs, type StudyPrefs } from "@/lib/study-prefs"
 import {
   CONNECTION_STATUS_COLUMNS,
@@ -82,6 +83,31 @@ export async function getGrades(supabase: ServerSupabase, subjectId?: string): P
   const { data, error } = await query.order("graded_at", { ascending: false, nullsFirst: false }).order("created_at", { ascending: false })
   check("grades", error)
   return (data ?? []).map((g) => asGrade({ ...g, score: Number(g.score), max_score: Number(g.max_score), weight: Number(g.weight) }))
+}
+
+/** Table not created yet: PostgREST's schema cache, or Postgres itself. */
+const MISSING_TABLE = ["PGRST205", "42P01"]
+
+/**
+ * Mistakes (without their photos, which are heavy) and mock exams. Null while the
+ * study_loop migration has not been run: the app then hides exam practice.
+ */
+export async function getPractice(supabase: ServerSupabase): Promise<{ mistakes: Mistake[]; mocks: MockExam[] } | null> {
+  const [mistakes, mocks] = await Promise.all([
+    supabase.from("mistakes").select("id,subject_id,title,reason,streak,due_on,created_at").order("created_at", { ascending: false }).limit(1000),
+    supabase.from("mock_exams").select("id,subject_id,exam_id,problems,correct,taken_at").order("taken_at", { ascending: false }).limit(1000),
+  ])
+  for (const { error } of [mistakes, mocks]) {
+    if (error && MISSING_TABLE.includes(error.code)) return null
+    check("practice", error)
+  }
+  return { mistakes: (mistakes.data ?? []) as Mistake[], mocks: mocks.data ?? [] }
+}
+
+/** Photos of the given mistakes, by id. */
+export async function getMistakePhotos(supabase: ServerSupabase, ids: string[]): Promise<Record<string, string | null>> {
+  const rows = await Promise.all(ids.map((id) => supabase.from("mistakes").select("id,photo").eq("id", id).maybeSingle()))
+  return Object.fromEntries(rows.flatMap(({ data }) => (data ? [[data.id, data.photo]] : [])))
 }
 
 export async function getConnectionStatus(supabase: ServerSupabase): Promise<MoodleConnectionStatus | null> {

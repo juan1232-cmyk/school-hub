@@ -28,6 +28,7 @@ function isActive(pathname: string, href: string): boolean {
 
 function currentTitle(pathname: string): string {
   if (isActive(pathname, "/ajustes")) return es.nav.ajustes
+  if (isActive(pathname, "/errores")) return es.practice.mistakes
   return NAV.find((n) => isActive(pathname, n.href))?.label ?? es.app.name
 }
 

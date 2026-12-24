@@ -1,17 +1,21 @@
 "use client"
 
-import { Pause, Play, X } from "lucide-react"
+import { Minus, Pause, Play, Plus, X } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState, useTransition } from "react"
 import { toast } from "sonner"
 
 import { saveStudySession } from "@/app/actions/study"
 import { useHub } from "@/components/hub-context"
+import { AddMistakeButton } from "@/components/study/add-mistake"
+import { MistakeReview, type ReviewItem } from "@/components/study/mistake-review"
+import { MockCorrection } from "@/components/study/mock-correction"
 import { useStudySession, writeSession } from "@/components/study/session-store"
 import { SubjectChip, SubjectDot } from "@/components/subject-chip"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { es } from "@/lib/i18n/es"
+import type { StudyMode } from "@/lib/practice"
 import { elapsedMs, formatClock, formatMinutes, isFinished, togglePause, type StudySession } from "@/lib/study"
 import { cn } from "@/lib/utils"
 
@@ -25,9 +29,12 @@ export interface StudyChoice {
   minutes: number
   done: number
   total: number
+  /** Suggested kind of session. */
+  mode: StudyMode
 }
 
 const LENGTHS = [25, 45, 60]
+const MODES = ["ejercicios", "errores", "simulacro"] as const
 
 // Created on the "Empezar" tap, because browsers only allow sound after one.
 let audio: AudioContext | null = null
@@ -52,7 +59,18 @@ function ring() {
   }
 }
 
-export function StudyTimer({ choices, initialKey }: { choices: StudyChoice[]; initialKey: string }) {
+export function StudyTimer({
+  choices,
+  initialKey,
+  practice,
+  due,
+}: {
+  choices: StudyChoice[]
+  initialKey: string
+  /** Whether mistakes and mocks can be saved (their tables exist). */
+  practice: boolean
+  due: ReviewItem[]
+}) {
   const session = useStudySession()
   const router = useRouter()
 
@@ -63,22 +81,26 @@ export function StudyTimer({ choices, initialKey }: { choices: StudyChoice[]; in
           <X className="size-5" />
         </Button>
       </div>
-      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col items-center justify-center gap-8 px-6 pb-16">
+      <div className="mx-auto flex w-full max-w-sm flex-1 shrink-0 flex-col items-center justify-center gap-8 px-6 pb-16">
         {session === undefined ? null : session ? (
-          <Running session={session} />
+          <Running key={session.id} session={session} practice={practice} due={due} />
         ) : (
-          <Setup choices={choices} initialKey={initialKey} />
+          <Setup choices={choices} initialKey={initialKey} practice={practice} due={due} />
         )}
       </div>
     </div>
   )
 }
 
-function Setup({ choices, initialKey }: { choices: StudyChoice[]; initialKey: string }) {
+function Setup({ choices, initialKey, practice, due }: { choices: StudyChoice[]; initialKey: string; practice: boolean; due: ReviewItem[] }) {
   const { subjectById } = useHub()
   const [key, setKey] = useState(initialKey)
   const choice = choices.find((c) => c.key === key)
   const [picked, setPicked] = useState<number | null>(null)
+  const [pickedMode, setPickedMode] = useState<StudyMode | null>(null)
+  const [problems, setProblems] = useState(5)
+  const mode = pickedMode ?? choice?.mode ?? "ejercicios"
+  const dueCount = due.filter((m) => m.subject_id === choice?.subjectId).length
   const minutes = picked ?? choice?.minutes ?? 45
   const lengths = [...new Set([...LENGTHS, choice?.minutes ?? 45])].sort((a, b) => a - b)
   const exams = choices.filter((c) => c.examId || c.blockId)
@@ -99,6 +121,8 @@ function Setup({ choices, initialKey }: { choices: StudyChoice[]; initialKey: st
       examId: choice!.examId,
       subjectId: choice!.subjectId,
       title: choice!.title,
+      mode,
+      problems: mode === "simulacro" ? problems : 0,
       plannedMinutes: minutes,
       startedAt: Date.now(),
       pausedAt: null,
@@ -141,6 +165,7 @@ function Setup({ choices, initialKey }: { choices: StudyChoice[]; initialKey: st
           onValueChange={(v) => {
             setKey(v)
             setPicked(null)
+            setPickedMode(null)
           }}
         >
           <SelectTrigger aria-label={es.study.what} className="h-14! w-full rounded-2xl border-0 bg-card px-5 text-base">
@@ -166,6 +191,40 @@ function Setup({ choices, initialKey }: { choices: StudyChoice[]; initialKey: st
         ) : null}
       </div>
 
+      {practice && choice.subjectId ? (
+        <div className="grid w-full gap-3">
+          <div className="grid grid-cols-3 gap-1 rounded-full bg-card p-1" role="group" aria-label={es.practice.mode}>
+            {MODES.map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={m === mode}
+                disabled={m === "errores" && dueCount === 0}
+                onClick={() => setPickedMode(m)}
+                className={cn("h-10 rounded-full text-sm disabled:text-faint", m === mode && "bg-background shadow-sm")}
+              >
+                {es.practice.modes[m]}
+                {m === "errores" && dueCount ? <span className="tabular"> {dueCount}</span> : null}
+              </button>
+            ))}
+          </div>
+          <p className="text-center text-sm text-balance text-muted-foreground">{es.practice.howTo[mode]}</p>
+          {mode === "simulacro" ? (
+            <div className="flex items-center justify-center gap-3">
+              <Button variant="secondary" size="icon-lg" aria-label={es.practice.fewer} disabled={problems <= 1} onClick={() => setProblems(problems - 1)}>
+                <Minus />
+              </Button>
+              <span className="min-w-28 text-center tabular" aria-live="polite">
+                {es.practice.problems(problems)}
+              </span>
+              <Button variant="secondary" size="icon-lg" aria-label={es.practice.morePlease} disabled={problems >= 30} onClick={() => setProblems(problems + 1)}>
+                <Plus />
+              </Button>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       <Button size="lg" className="h-14 w-full text-base" onClick={start}>
         <Play />
         {es.study.start}
@@ -174,11 +233,12 @@ function Setup({ choices, initialKey }: { choices: StudyChoice[]; initialKey: st
   )
 }
 
-function Running({ session }: { session: StudySession }) {
+function Running({ session, practice, due }: { session: StudySession; practice: boolean; due: ReviewItem[] }) {
   const { subjectById } = useHub()
   const router = useRouter()
   const [now, setNow] = useState(() => Date.now())
   const [ended, setEnded] = useState(false)
+  const [allReviewed, setAllReviewed] = useState(false)
   const [pending, startTransition] = useTransition()
   const subject = session.subjectId ? subjectById.get(session.subjectId) : null
   const total = session.plannedMinutes * 60_000
@@ -241,45 +301,85 @@ function Running({ session }: { session: StudySession }) {
     setEnded(true)
   }
 
-  function save() {
-    startTransition(async () => {
-      try {
-        const result = await saveStudySession({
-          id: session.id,
-          blockId: session.blockId,
-          examId: session.examId,
-          subjectId: session.subjectId,
-          plannedMinutes: session.plannedMinutes,
-          startedAt: session.startedAt,
-          minutes,
-        })
-        if (!result.ok) {
-          toast.error(result.error)
-          return
-        }
-      } catch {
-        // No connection: the session stays here, ready to save again.
-        toast.error(es.common.genericError)
+  async function store(completed = false) {
+    try {
+      const result = await saveStudySession({
+        id: session.id,
+        blockId: session.blockId,
+        examId: session.examId,
+        subjectId: session.subjectId,
+        plannedMinutes: session.plannedMinutes,
+        startedAt: session.startedAt,
+        minutes,
+        completed,
+      })
+      if (!result.ok) {
+        toast.error(result.error)
         return
       }
-      writeSession(null)
-      toast.success(es.study.saved(formatMinutes(minutes)))
-      router.push("/")
-    })
+    } catch {
+      // No connection: the session stays here, ready to save again.
+      toast.error(es.common.genericError)
+      return
+    }
+    writeSession(null)
+    toast.success(es.study.saved(formatMinutes(minutes)))
+    router.push("/")
   }
 
+  const save = () => startTransition(() => store(allReviewed))
+
   const done = finished || ended
+  const isMock = session.mode === "simulacro"
+  const reviewing = session.mode === "errores" && !done
+  const toReview = due.filter((m) => m.subject_id === session.subjectId)
   const size = 288
   const stroke = 14
   const r = (size - stroke) / 2
   const length = 2 * Math.PI * r
 
+  const heading = (
+    <div className="grid justify-items-center gap-1 text-center">
+      {subject ? <SubjectChip subject={subject} className="text-sm" /> : null}
+      <h1 className="line-clamp-2 text-lg font-medium">{session.title}</h1>
+    </div>
+  )
+
+  if (isMock && done) {
+    return (
+      <>
+        {heading}
+        <MockCorrection session={session} pending={pending} onSaved={() => store(true)} />
+        <Button variant="ghost" size="lg" className="-mt-4 text-muted-foreground" disabled={pending} onClick={() => writeSession(null)}>
+          {es.common.discard}
+        </Button>
+      </>
+    )
+  }
+
+  if (reviewing) {
+    return (
+      <>
+        <div className="flex w-full items-center justify-between gap-3">
+          <SubjectChip subject={subject} className="text-sm" />
+          <span role="timer" className="tabular font-medium">
+            {clock}
+          </span>
+        </div>
+        <MistakeReview items={toReview} onFinished={() => {
+            setAllReviewed(true)
+            finishEarly()
+          }} />
+        <Button variant="ghost" size="lg" className="text-muted-foreground" onClick={finishEarly}>
+          {es.study.finish}
+        </Button>
+      </>
+    )
+  }
+
   return (
     <>
-      <div className="grid justify-items-center gap-1 text-center">
-        {subject ? <SubjectChip subject={subject} className="text-sm" /> : null}
-        <h1 className="line-clamp-2 text-lg font-medium">{session.title}</h1>
-      </div>
+      {heading}
 
       <div className="relative grid place-items-center">
         <svg viewBox={`0 0 ${size} ${size}`} className="w-72 max-w-full -rotate-90" aria-hidden="true">
@@ -327,8 +427,16 @@ function Running({ session }: { session: StudySession }) {
             {es.common.discard}
           </Button>
         </div>
+      ) : isMock ? (
+        <div className="grid w-full gap-3 text-center">
+          <p className="text-sm text-muted-foreground tabular">{es.practice.problems(session.problems)}</p>
+          <Button size="lg" className="h-14 text-base" onClick={finishEarly}>
+            {es.practice.correct}
+          </Button>
+        </div>
       ) : (
         <div className="grid w-full grid-cols-2 gap-2">
+          {practice && session.subjectId ? <AddMistakeButton subjectId={session.subjectId} className="col-span-2 h-14 text-base" /> : null}
           <Button variant="secondary" size="lg" className="h-14 text-base" onClick={finishEarly}>
             {es.study.finish}
           </Button>

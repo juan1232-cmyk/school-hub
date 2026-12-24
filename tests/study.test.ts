@@ -100,7 +100,7 @@ describe("examsWithoutGrade", () => {
 
 describe("timer", () => {
   const session: StudySession = {
-    id: "s", blockId: null, examId: null, subjectId: null, title: "", plannedMinutes: 25, startedAt: 0, pausedAt: null, pausedMs: 0,
+    id: "s", blockId: null, examId: null, subjectId: null, title: "", mode: "ejercicios", problems: 0, plannedMinutes: 25, startedAt: 0, pausedAt: null, pausedMs: 0,
   }
   const min = 60_000
   it("does not count pauses", () => {

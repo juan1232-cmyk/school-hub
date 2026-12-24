@@ -24,7 +24,7 @@ export async function saveStudySession(raw: unknown): Promise<ActionResult> {
     all_day: false,
     status: "hecha",
   }
-  const complete = countsAsDone(s.plannedMinutes, s.minutes)
+  const complete = s.completed || countsAsDone(s.plannedMinutes, s.minutes)
 
   if (s.blockId && complete) {
     const { data, error } = await user.supabase
