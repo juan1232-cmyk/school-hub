@@ -143,6 +143,98 @@ export type Database = {
           },
         ]
       }
+      mistakes: {
+        Row: {
+          created_at: string
+          due_on: string
+          id: string
+          photo: string | null
+          reason: string
+          streak: number
+          subject_id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          due_on: string
+          id?: string
+          photo?: string | null
+          reason: string
+          streak?: number
+          subject_id: string
+          title: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          due_on?: string
+          id?: string
+          photo?: string | null
+          reason?: string
+          streak?: number
+          subject_id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mistakes_subject_fk"
+            columns: ["subject_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
+      mock_exams: {
+        Row: {
+          correct: number
+          exam_id: string | null
+          id: string
+          problems: number
+          subject_id: string
+          taken_at: string
+          user_id: string
+        }
+        Insert: {
+          correct: number
+          exam_id?: string | null
+          id?: string
+          problems: number
+          subject_id: string
+          taken_at?: string
+          user_id?: string
+        }
+        Update: {
+          correct?: number
+          exam_id?: string | null
+          id?: string
+          problems?: number
+          subject_id?: string
+          taken_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mock_exams_exam_fk"
+            columns: ["exam_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "items"
+            referencedColumns: ["id", "user_id"]
+          },
+          {
+            foreignKeyName: "mock_exams_subject_fk"
+            columns: ["subject_id", "user_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id", "user_id"]
+          },
+        ]
+      }
       moodle_connection: {
         Row: {
           base_url: string

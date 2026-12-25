@@ -1,12 +1,13 @@
 "use client"
 
-import { BookOpen, CalendarDays, GraduationCap, House, ListChecks, Plus, Settings } from "lucide-react"
+import { BookOpen, CalendarDays, GraduationCap, House, ListChecks, Plus, Settings, Timer } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { BrandWordmark } from "@/components/brand-mark"
 import { ItemDrawerProvider } from "@/components/items/item-drawer"
 import { QuickAddProvider, useQuickAdd } from "@/components/quick-add"
+import { SessionBar } from "@/components/study/session-bar"
 import { SyncProvider, SyncStatus } from "@/components/sync"
 import { ThemeSegmented } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils"
 
 const NAV = [
   { href: "/", label: es.nav.inicio, icon: House },
+  { href: "/estudiar", label: es.study.title, icon: Timer },
   { href: "/calendario", label: es.nav.calendario, icon: CalendarDays },
   { href: "/tareas", label: es.nav.tareas, icon: ListChecks },
   { href: "/asignaturas", label: es.nav.asignaturas, icon: BookOpen },
@@ -27,6 +29,7 @@ function isActive(pathname: string, href: string): boolean {
 
 function currentTitle(pathname: string): string {
   if (isActive(pathname, "/ajustes")) return es.nav.ajustes
+  if (isActive(pathname, "/errores")) return es.practice.mistakes
   return NAV.find((n) => isActive(pathname, n.href))?.label ?? es.app.name
 }
 
@@ -43,6 +46,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </main>
             <BottomTabs />
             <QuickAddFab />
+            <SessionBar />
           </div>
         </SyncProvider>
       </QuickAddProvider>
@@ -140,7 +144,7 @@ function BottomTabs() {
       aria-label={es.nav.main}
       className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-background/90 backdrop-blur-md md:hidden"
     >
-      <ul className="grid h-16 grid-cols-5">
+      <ul className="grid h-16 grid-cols-6">
         {NAV.map(({ href, label, icon: Icon }) => {
           const active = isActive(pathname, href)
           return (
@@ -149,7 +153,7 @@ function BottomTabs() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full flex-col items-center justify-center gap-1 text-[10.5px] transition-colors",
+                  "flex h-full flex-col items-center justify-center gap-1 text-[10px] transition-colors",
                   active ? "text-foreground" : "text-muted-foreground",
                 )}
               >

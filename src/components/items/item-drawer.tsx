@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpRight, CalendarClock, CheckCircle2, Circle, Pencil, Trash2 } from "lucide-react"
+import { ArrowUpRight, CalendarClock, CheckCircle2, Circle, Pencil, Play, Trash2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useTransition } from "react"
 import { toast } from "sonner"
@@ -232,8 +232,20 @@ function ItemDetail({ item, onEdit, onClose }: { item: Item; onEdit: () => void;
       ) : null}
 
       <div className="grid gap-2">
+        {item.type === "study_block" && item.status === "pendiente" ? (
+          <Button
+            size="lg"
+            onClick={() => {
+              onClose()
+              router.push(`/estudiar?bloque=${item.id}`)
+            }}
+          >
+            <Play />
+            {es.study.title}
+          </Button>
+        ) : null}
         {isTask && item.status !== "entregada" ? (
-          <Button onClick={toggleStatus} disabled={pending} variant={item.status === "hecha" ? "outline" : "default"} size="lg">
+          <Button onClick={toggleStatus} disabled={pending} variant={item.status === "hecha" || item.type === "study_block" ? "outline" : "default"} size="lg">
             {item.status === "hecha" ? <Circle /> : <CheckCircle2 />}
             {item.status === "hecha" ? es.item.markPending : es.item.markDone}
           </Button>

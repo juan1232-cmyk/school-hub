@@ -15,7 +15,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { madridDateKey } from "@/lib/dates"
 import { formatNumber } from "@/lib/grades"
 import { es } from "@/lib/i18n/es"
-import type { Grade } from "@/lib/types"
+import type { Grade, Item } from "@/lib/types"
 
 interface Values {
   subjectId: string
@@ -28,11 +28,13 @@ interface Values {
 
 function GradeForm({
   grade,
+  exam,
   defaultSubjectId,
   onDone,
   onCancel,
 }: {
   grade?: Grade
+  exam?: Item
   defaultSubjectId?: string
   onDone: () => void
   onCancel: () => void
@@ -41,12 +43,12 @@ function GradeForm({
   const uid = useId()
   const isMoodle = grade?.source === "moodle"
   const [values, setValues] = useState<Values>({
-    subjectId: grade?.subject_id ?? defaultSubjectId ?? subjects[0]?.id ?? "",
-    title: grade?.title ?? "",
+    subjectId: grade?.subject_id ?? exam?.subject_id ?? defaultSubjectId ?? subjects[0]?.id ?? "",
+    title: grade?.title ?? exam?.title ?? "",
     score: grade ? formatNumber(grade.score) : "",
     maxScore: grade ? formatNumber(grade.max_score) : "10",
     weight: grade ? formatNumber(grade.weight) : "1",
-    date: grade?.graded_at ? madridDateKey(grade.graded_at) : "",
+    date: grade?.graded_at ? madridDateKey(grade.graded_at) : exam?.start_at ? madridDateKey(exam.start_at) : "",
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [pending, startTransition] = useTransition()
@@ -64,6 +66,7 @@ function GradeForm({
           maxScore: values.maxScore,
           weight: values.weight,
           date: values.date || null,
+          examId: exam?.id ?? null,
         }
     startTransition(async () => {
       const result = grade ? await updateGrade(grade.id, payload) : await createGrade(payload)
@@ -125,7 +128,7 @@ function GradeForm({
           placeholder={es.notas.placeholders.title}
           maxLength={300}
           disabled={isMoodle}
-          autoFocus={!grade}
+          autoFocus={!grade && !exam}
           {...describedBy(f("title"), errors.title)}
         />
       </Field>
@@ -139,6 +142,7 @@ function GradeForm({
             value={values.score}
             onChange={(e) => set("score", e.target.value)}
             disabled={isMoodle}
+            autoFocus={Boolean(exam)}
             className="font-mono"
             {...describedBy(f("score"), errors.score)}
           />
@@ -204,11 +208,14 @@ function GradeForm({
 
 export function GradeDialog({
   grade,
+  exam,
   defaultSubjectId,
   open,
   onOpenChange,
 }: {
   grade?: Grade
+  /** Fills in the form for the grade of this exam and ticks it off when saved. */
+  exam?: Item
   defaultSubjectId?: string
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -223,8 +230,9 @@ export function GradeDialog({
         </DialogHeader>
         {open ? (
           <GradeForm
-            key={grade?.id ?? "new"}
+            key={grade?.id ?? exam?.id ?? "new"}
             grade={grade}
+            exam={exam}
             defaultSubjectId={defaultSubjectId}
             onDone={() => onOpenChange(false)}
             onCancel={() => onOpenChange(false)}

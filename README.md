@@ -9,6 +9,8 @@ Un sitio personal donde vive todo el trabajo del instituto: tareas y fechas de e
 - **Tareas**: entregas y cuestionarios del aula virtual, con filtros y casilla de "hecha".
 - **Asignaturas** y **Notas**: próximas fechas, notas con media ponderada, enlace al curso.
 - **Planificar estudio**: propone bloques de estudio antes de cada examen respetando tus horas libres.
+- **Estudiar**: temporizador que marca las sesiones del plan y suma el tiempo real de cada semana. Tres tipos de sesión: ejercicios, simulacro (sin pausa, y al acabar se corrige) y errores.
+- **Errores**: cada problema fallado se apunta con foto o texto y su motivo. Vuelve a los 2 días, luego a los 4, y siempre antes del examen. Se cierra al hacerlo bien dos veces seguidas.
 - **Añadir rápido**: Ctrl+K (o el botón + en el móvil). Escribe "examen mates jueves" y listo.
 - **Sincronización** con el aula virtual al abrir la app (si han pasado más de 15 minutos), con el botón "Sincronizar" y cada 30 minutos de forma automática.
 
@@ -58,7 +60,7 @@ Next.js 15 (App Router) + TypeScript + Tailwind CSS + shadcn/ui, Supabase (Postg
 
 ## Configurar Supabase
 
-1. **Base de datos**: ejecuta `supabase/migrations/20261204000000_init.sql` en Supabase > SQL Editor (o con `supabase db push`). Crea las tablas con Row Level Security: cada fila solo la puede ver su dueño.
+1. **Base de datos**: ejecuta en orden los archivos de `supabase/migrations/` en Supabase > SQL Editor (o con `supabase db push`). Crean las tablas con Row Level Security: cada fila solo la puede ver su dueño.
 2. **Auth > URL Configuration**:
    - *Site URL*: la dirección de la app (`http://localhost:3000` en local o tu dominio de Vercel).
    - *Redirect URLs*: añade `http://localhost:3000/auth/confirm` y `https://<tu-app>.vercel.app/auth/confirm`.
